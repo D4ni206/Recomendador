@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recomendador de Películas</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>🎬 Movie Recommender</h1>
+</header>
+
+<section id="auth" class="auth-box">
+  <h2>Inicio de sesión rápido</h2>
+  <input id="login-user" placeholder="Usuario" />
+  <input id="login-password" type="password" placeholder="Contraseña" />
+  <button onclick="login()">Entrar</button>
+  <button class="secondary" onclick="guestLogin()">Entrar como invitado</button>
+  <p id="login-msg"></p>
+</section>
+
+<div id="app-content" style="display:none;">
+  <div class="welcome-bar">
+    <p>Bienvenido, <strong><span id="user-name"></span></strong></p>
+    <button class="logout" onclick="logout()">Salir</button>
+  </div>
+  <img class="hero-image" src="https://via.placeholder.com/1200x250/111827/ffffff?text=Recomendador+de+Pel%C3%ADculas" alt="Banner de películas">
+  <input id="search" placeholder="Buscar película o género..." oninput="filterMovies()">
+
+  <!-- CARRUSEL -->
+  <section class="carousel">
+    <div class="slide" onclick="filterByGenre('accion')">🔥 Acción</div>
+    <div class="slide" onclick="filterByGenre('comedia')">😂 Comedia</div>
+    <div class="slide" onclick="filterByGenre('terror')">😱 Terror</div>
+    <div class="slide" onclick="filterByGenre('romance')">❤️ Romance</div>
+    <div class="slide" onclick="filterByGenre('sci-fi')">🚀 Sci-Fi</div>
+  </section>
+
+  <!-- GRID PELÍCULAS -->
+  <section id="movies" class="grid"></section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
